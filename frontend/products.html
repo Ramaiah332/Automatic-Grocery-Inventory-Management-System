@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Products</title>
+
+<style>
+body {
+    font-family: Arial;
+    background: #f5f5f5;
+    margin: 0;
+}
+
+h2 {
+    text-align: center;
+    margin-top: 20px;
+}
+
+.container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding: 30px;
+    justify-content: center;
+}
+
+.card {
+    background: white;
+    padding: 15px;
+    border-radius: 10px;
+    text-align: center;
+    width: 200px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.qty {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+button {
+    padding: 8px 12px;
+    margin: 5px;
+    cursor: pointer;
+    border: none;
+    background: #2e7d32;
+    color: white;
+    border-radius: 5px;
+}
+
+button:hover {
+    background: #1b5e20;
+}
+</style>
+</head>
+
+<body>
+
+<h2 id="title"></h2>
+
+<div class="container" id="productContainer"></div>
+
+<script>
+
+// ✅ ALL PRODUCTS DATA (WITH COMPANIES)
+const data = {
+
+    rice: [
+        {name:"Basmati Rice", price:120},
+        {name:"Sona Masoori", price:80},
+        {name:"India Gate Rice", price:140},
+        {name:"Daawat Rice", price:150}
+    ],
+
+    wheat: [
+        {name:"Ashirvaad Atta", price:55},
+        {name:"Fortune Atta", price:50},
+        {name:"Pillsbury Atta", price:60},
+        {name:"Nature Fresh Atta", price:52}
+    ],
+
+    oil: [
+        {name:"Fortune Sunflower Oil", price:150},
+        {name:"Freedom Oil", price:155},
+        {name:"Dhara Oil", price:140},
+        {name:"Gold Drop Oil", price:145}
+    ],
+
+    dairy: [
+        {name:"Amul Milk", price:50},
+        {name:"Heritage Milk", price:52},
+        {name:"Amul Butter", price:55},
+        {name:"Mother Dairy Curd", price:40}
+    ],
+
+    snacks: [
+        {name:"Lays Chips", price:30},
+        {name:"Bingo Chips", price:25},
+        {name:"Haldiram Namkeen", price:80},
+        {name:"Parle Biscuits", price:30}
+    ]
+
+};
+
+// 🔍 GET CATEGORY FROM URL
+const params = new URLSearchParams(window.location.search);
+const category = params.get("category");
+
+// 🛑 if no category
+if(!category || !data[category]){
+    document.getElementById("title").innerText = "Select a category";
+    throw new Error("No category selected");
+}
+
+// 🎯 TITLE
+document.getElementById("title").innerText =
+    category.toUpperCase() + " Products";
+
+// 📦 CART
+let cart = JSON.parse(localStorage.getItem("cart")) || {};
+
+// 🧠 LOAD PRODUCTS
+const container = document.getElementById("productContainer");
+
+data[category].forEach((product, index) => {
+
+    let div = document.createElement("div");
+    div.className = "card";
+
+    div.innerHTML = `
+        <h3>${product.name}</h3>
+        <p>₹${product.price}</p>
+
+        <div class="qty">
+            <button onclick="decrease(${index})">-</button>
+            <span id="qty${index}">0</span>
+            <button onclick="increase(${index})">+</button>
+        </div>
+
+        <button onclick="addToCart('${product.name}', ${product.price}, ${index})">
+            Add to Cart
+        </button>
+    `;
+
+    container.appendChild(div);
+});
+
+// ➕ ➖
+function increase(i){
+    let el = document.getElementById("qty"+i);
+    el.innerText = parseInt(el.innerText) + 1;
+}
+
+function decrease(i){
+    let el = document.getElementById("qty"+i);
+    let val = parseInt(el.innerText);
+    if(val > 0) el.innerText = val - 1;
+}
+
+// 🛒 ADD TO CART
+function addToCart(name, price, i){
+    let qty = parseInt(document.getElementById("qty"+i).innerText);
+
+    if(qty === 0){
+        alert("Select quantity first");
+        return;
+    }
+
+    if(cart[name]){
+        cart[name].quantity += qty;
+    } else {
+        cart[name] = {price: price, quantity: qty};
+    }
+
+    localStorage.setItem("cart", JSON.stringify(cart));
+
+    alert(name + " added to cart");
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Food Menu</title>
+
+<style>
+
+body{
+font-family: Arial;
+background:#f5f5f5;
+margin:0;
+}
+
+header{
+background:#2e7d32;
+color:white;
+padding:15px;
+text-align:center;
+}
+
+.menu{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:25px;
+padding:30px;
+}
+
+.card{
+background:white;
+border-radius:10px;
+box-shadow:0 4px 10px rgba(0,0,0,0.1);
+padding:15px;
+text-align:center;
+}
+
+.card img{
+width:100%;
+height:180px;
+border-radius:10px;
+object-fit:cover;
+}
+
+.price{
+font-size:18px;
+font-weight:bold;
+color:#2e7d32;
+}
+
+button{
+background:#2e7d32;
+color:white;
+border:none;
+padding:10px 15px;
+margin-top:10px;
+border-radius:5px;
+cursor:pointer;
+}
+
+button:hover{
+background:#1b5e20;
+}
+
+.cartbtn{
+display:block;
+margin:20px auto;
+font-size:18px;
+}
+
+
+
+/* NAVBAR */
+.navbar {
+    position: fixed; /* 🔥 stays on top */
+    top: 0;
+    left: 0;
+    width: 100%;
+    background: #2e7d32;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 30px;
+    color: white;
+    z-index: 1000;
+}
+
+/* LOGO */
+.logo {
+    margin: 0;
+    font-size: 22px;
+}
+
+/* NAV LINKS */
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    margin: 0 12px;
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+/* HOVER EFFECT */
+.nav-links a:hover {
+    color: #ffeb3b;
+    border-bottom: 2px solid #ffeb3b;
+    padding-bottom: 3px;
+}
+
+/* CART BUTTON */
+.cart-btn {
+    background: #ffca28;
+    color: black;
+    border: none;
+    padding: 10px 18px;
+    border-radius: px;
+    font-size: 15px;
+    cursor: pointer;
+    transition: 0.3s;
+    margin-right: 50px;
+}
+
+/* CART HOVER */
+.cart-btn:hover {
+    background: #ffc107;
+    transform: scale(1.05);
+}
+
+/* SHADOW EFFECT */
+.navbar {
+    box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+}
+
+/* PREVENT CONTENT HIDE */
+body {
+    margin: 0;
+    padding-top: 80px;
+}
+</style>
+
+</head>
+
+<body>
+
+<header class="navbar">
+    <h2 class="logo">🛒 Grocery Store</h2>
+
+    <div class="nav-links">
+        <a onclick="filterCategory('all')">All</a>
+        <a onclick="filterCategory('vegetables')">Vegetables</a>
+        <a onclick="filterCategory('grocery')">Grocery</a>
+        <a onclick="filterCategory('dairy')">Dairy</a>
+        <a onclick="filterCategory('snacks')">Snacks</a>
+        <a onclick="filterCategory('household')">Household</a>
+        <a onclick="filterCategory('personal')">Personal</a>
+    </div>
+
+    <button class="cart-btn" onclick="goToCart()">🛒 Cart</button>
+</header>
+
+<div class="menu">
+<div class="card" data-category="grocery">
+<img src="rice.jpeg">
+<h3>Rice (1kg)</h3>
+<p class="price">₹60</p>
+<button onclick="addToCart('Rice (1kg)',60)">Add to Cart</button>
+</div>
+
+<div class="card" data-category="grocery">
+<img src="wheat_flour.jpeg">
+<h3>Wheat Flour (1kg)</h3>
+<p class="price">₹45</p>
+<button onclick="addToCart('Wheat Flour (1kg)',45)">Add to Cart</button>
+</div>
+
+<div class="card" data-category="grocery">
+<img src="sugar.jpeg">
+<h3>Sugar (1kg)</h3>
+<p class="price">₹40</p>
+<button onclick="addToCart('Sugar (1kg)',40)">Add to Cart</button>
+</div>
+
+<div class="card" data-category="grocery">
+<img src="salt.jpeg">
+<h3>Salt (1kg)</h3>
+<p class="price">₹20</p>
+<button onclick="addToCart('Salt (1kg)',20)">Add to Cart</button>
+</div>
+
+
+<div class="card" data-category="grocery">
+<img src="toor_dal.jpeg">
+<h3>Toor Dal (1kg)</h3>
+<p class="price">₹110</p>
+<button onclick="addToCart('Toor Dal (1kg)',110)">Add to Cart</button>
+</div>
+
+<div class="card" data-category="snacks">
+<img src="moong_dal.jpeg">
+<h3>Moong Dal (1kg)</h3>
+<p class="price">₹120</p>
+<button onclick="addToCart('Moong Dal (1kg)',120)">Add to Cart</button>
+</div>
+
+
+<div class="card" data-category="dairy">
+<img src="milk.jpeg">
+<h3>Milk (1L)</h3>
+<p class="price">₹50</p>
+<button onclick="addToCart('Milk (1L)',50)">Add to Cart</button>
+</div>
+
+<div class="card" data-category="dairy">
+<img src="curd.jpeg">
+<h3>Curd (500g)</h3>
+<p class="price">₹35</p>
+<button onclick="addToCart('Curd (500g)',35)">Add to Cart</button>
+</div>
+
+<div class="card" data-category="dairy">
+<img src="butter.jpeg">
+<h3>Butter (100g)</h3>
+<p class="price">₹55</p>
+<button onclick="addToCart('Butter (100g)',55)">Add to Cart</button>
+</div>
+
+
+<!-- Oils -->
+
+<div class="card" data-category="grocery">
+<img src="sunflower_oil.jpeg">
+<h3>Sunflower Oil (1L)</h3>
+<p class="price">₹150</p>
+<button onclick="addToCart('Sunflower Oil (1L)',150)">Add to Cart</button>
+</div>
+
+<div class="card" data-category="grocery">
+<img src="groundnut_oil.jpeg">
+<h3>Groundnut Oil (1L)</h3>
+<p class="price">₹170</p>
+<button onclick="addToCart('Groundnut Oil (1L)',170)">Add to Cart</button>
+</div>
+
+
+<!-- Vegetables -->
+
+<div class="card" data-category="vegetables">
+<img src="potato.jpeg">
+<h3>Potato (1kg)</h3>
+<p class="price">₹30</p>
+<button onclick="addToCart('Potato (1kg)',30)">Add to Cart</button>
+</div>
+
+<div class="card" data-category="vegetables">
+<img src="onion.jpeg">
+<h3>Onion (1kg)</h3>
+<p class="price">₹35</p>
+<button onclick="addToCart('Onion (1kg)',35)">Add to Cart</button>
+</div>
+
+<div class="card" data-category="vegetables">
+<img src="tomato.jpeg">
+<h3>Tomato (1kg)</h3>
+<p class="price">₹40</p>
+<button onclick="addToCart('Tomato (1kg)',40)">Add to Cart</button>
+</div>
+<!-- Others -->
+
+<div class="card" data-category="grocery">
+<img src="tea_powder.jpeg">
+<h3>Tea Powder (250g)</h3>
+<p class="price">₹120</p>
+<button onclick="addToCart('Tea Powder (250g)',120)">Add to Cart</button>
+</div>
+
+<div class="card" data-category="snacks">
+<img src="biscuits.jpeg">
+<h3>Biscuits (Pack)</h3>
+<p class="price">₹30</p>
+<button onclick="addToCart('Biscuits (Pack)',30)">Add to Cart</button>
+</div>
+
+
+<!-- Spices -->
+
+<div class="card" data-category="grocery">
+<img src="redchillipowder.jpeg">
+<h3>Red Chilli Powder (100g)</h3>
+<p class="price">₹45</p>
+<button onclick="addToCart('Red Chilli Powder (100g)',45)">Add to Cart</button>
+</div>
+
+<div class="card" data-category="grocery">
+<img src="turmeric_powder.jpeg">
+<h3>Turmeric Powder (100g)</h3>
+<p class="price">₹35</p>
+<button onclick="addToCart('Turmeric Powder (100g)',35)">Add to Cart</button>
+</div>
+
+<div class="card" data-category="grocery">
+<img src="garam_masala.jpg">
+<h3>Garam Masala (100g)</h3>
+<p class="price">₹60</p>
+<button onclick="addToCart('Garam Masala (100g)',60)">Add to Cart</button>
+</div>
+
+
+<!-- Bakery -->
+
+<div class="card" data-category="snacks">
+<img src="bread.jpeg">
+<h3>Bread (Loaf)</h3>
+<p class="price">₹40</p>
+<button onclick="addToCart('Bread (Loaf)',40)">Add to Cart</button>
+</div>
+
+<div class="card" data-category="grocery">
+<img src="eggs.jpeg">
+<h3>Eggs (12 pcs)</h3>
+<p class="price">₹75</p>
+<button onclick="addToCart('Eggs (12 pcs)',75)">Add to Cart</button>
+</div>
+
+
+<!-- Household -->
+
+<div class="card" data-category="household">
+<img src="detergent.jpeg">
+<h3>Detergent Powder (1kg)</h3>
+<p class="price">₹120</p>
+<button onclick="addToCart('Detergent Powder (1kg)',120)">Add to Cart</button>
+</div>
+
+<div class="card" data-category="household">
+<img src="dishwash.jpeg">
+<h3>Dish Wash Liquid (500ml)</h3>
+<p class="price">₹95</p>
+<button onclick="addToCart('Dish Wash Liquid (500ml)',95)">Add to Cart</button>
+</div>
+
+<div class="card" data-category="household">
+<img src="toilet_cleaner.jpeg">
+<h3>Toilet Cleaner (500ml)</h3>
+<p class="price">₹110</p>
+<button onclick="addToCart('Toilet Cleaner (500ml)',110)">Add to Cart</button>
+</div>
+
+
+<!-- Personal Care -->
+
+<div class="card" data-category="personal">
+<img src="soap.jpeg">
+<h3>Bath Soap (Pack of 3)</h3>
+<p class="price">₹90</p>
+<button onclick="addToCart('Bath Soap (Pack of 3)',90)">Add to Cart</button>
+</div>
+
+<div class="card" data-category="personal">
+<img src="shampoo.jpeg">
+<h3>Shampoo (180ml)</h3>
+<p class="price">₹130</p>
+<button onclick="addToCart('Shampoo (180ml)',130)">Add to Cart</button>
+</div>
+
+<div class="card" data-category="personal">
+<img src="toothpaste.jpeg">
+<h3>Toothpaste (150g)</h3>
+<p class="price">₹85</p>
+<button onclick="addToCart('Toothpaste (150g)',85)">Add to Cart</button>
+</div>
+
+
+<!-- Snacks -->
+
+<div class="card" data-category="snacks">
+<img src="chips.jpeg">
+<h3>Potato Chips (Pack)</h3>
+<p class="price">₹30</p>
+<button onclick="addToCart('Potato Chips (Pack)',30)">Add to Cart</button>
+</div>
+
+<div class="card" data-category="snacks">
+<img src="namkeen.jpeg">
+<h3>Namkeen (500g)</h3>
+<p class="price">₹80</p>
+<button onclick="addToCart('Namkeen (500g)',80)">Add to Cart</button>
+</div>
+</div>
+
+<script>
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+// ✅ safety fix
+if (!Array.isArray(cart)) {
+    cart = [];
+}
+
+function addToCart(item, price){
+
+    let existing = cart.find(p => p.item === item);
+
+    if(existing){
+        existing.quantity += 1;
+    } else {
+        cart.push({
+            item: item,
+            price: price,
+            quantity: 1
+        });
+    }
+
+    localStorage.setItem("cart", JSON.stringify(cart));
+
+    alert(item + " added to cart ✅");
+}
+
+function goToCart(){
+    window.location.href = "cart.html";
+}
+
+function filterCategory(category) {
+    let items = document.querySelectorAll(".card");
+
+    items.forEach(item => {
+        if (category === "all" || item.dataset.category === category) {
+            item.style.display = "block";
+        } else {
+            item.style.display = "none";
+        }
+    });
+}
+
+</script>
+
+</body>
+</html>

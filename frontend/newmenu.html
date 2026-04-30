@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Grocery Store</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Arial;
+    background: #f5f5f5;
+}
+
+/* NAVBAR */
+.navbar {
+    position: sticky;
+    top: 0;
+    background: #2e7d32;
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 30px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+}
+
+.logo {
+    font-size: 22px;
+    font-weight: bold;
+}
+
+/* NAV LINKS */
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    margin: 0 12px;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    color: #ffeb3b;
+}
+
+/* CART BUTTON */
+.cart-btn {
+    background: #ffca28;
+    color: black;
+    padding: 10px 18px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+/* SECTION TITLE */
+.section-title {
+    margin: 20px;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+/* GRID */
+.menu {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px,1fr));
+    gap: 20px;
+    padding: 20px;
+}
+
+/* CARD */
+.card {
+    background: white;
+    border-radius: 15px;
+    padding: 15px;
+    text-align: center;
+    transition: 0.3s;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.card:hover {
+    transform: translateY(-6px) scale(1.03);
+    box-shadow: 0 8px 18px rgba(0,0,0,0.2);
+    cursor: pointer;
+}
+
+/* IMAGE */
+.card img {
+    width: 100%;
+    height: 140px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+/* TEXT */
+.card h3 {
+    margin: 10px 0 5px;
+}
+
+.price {
+    color: #2e7d32;
+    font-weight: bold;
+}
+
+/* BUTTON */
+button {
+    margin-top: 10px;
+    padding: 8px 12px;
+    border-radius: 6px;
+    border: none;
+    background: #2e7d32;
+    color: white;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #1b5e20;
+}
+.section-title {
+    margin: 20px 20px 10px;
+    font-size: 22px;
+    font-weight: bold;
+    color: #333;
+}
+.main-container {
+    max-width: 1200px;
+    margin: auto;
+}
+
+.section-title {
+    margin: 30px 10px 10px;
+    font-size: 22px;
+    font-weight: bold;
+    color: #333;
+}
+
+.menu {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px,1fr));
+    gap: 20px;
+    padding: 10px;
+}
+</style>
+
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+    <div class="logo">🛒 Grocery Store</div>
+
+    <div class="nav-links">
+        <a href="#" onclick="filterCategory('all'); return false;">All</a>
+        <a href="#" onclick="filterCategory('grocery'); return false;">Grocery</a>
+        <a href="#" onclick="filterCategory('vegetables'); return false;">Vegetables</a>
+        <a href="#" onclick="filterCategory('dairy'); return false;">Dairy</a>
+        <a href="#" onclick="filterCategory('snacks'); return false;">Snacks</a>
+    </div>
+
+    <button class="cart-btn" onclick="goToCart()">🛒 Cart</button>
+</div>
+
+<h2 class="section-title">Shop by Category</h2>
+
+<div class="menu">
+
+<!-- CATEGORY CARDS -->
+
+<div class="main-container">
+
+    <!-- GROCERY -->
+    <h2 class="section-title">🛒 Grocery</h2>
+    <div class="menu">
+        <div class="card" data-category="grocery" onclick="openCategory('rice')">
+            <img src="rice.jpeg">
+            <h3>Rice</h3>
+            <p class="price">View Brands</p>
+        </div>
+
+        <div class="card" data-category="grocery" onclick="openCategory('wheat')">
+            <img src="wheat_flour.jpeg">
+            <h3>Wheat Flour</h3>
+            <p class="price">View Brands</p>
+        </div>
+
+        <div class="card" data-category="grocery">
+            <img src="sugar.jpeg">
+            <h3>Sugar</h3>
+            <p class="price">₹40</p>
+            <button onclick="addToCart('Sugar',40)">Add</button>
+        </div>
+
+    </div>
+
+
+    <!-- VEGETABLES -->
+    <h2 class="section-title">🥦 Vegetables</h2>
+    <div class="menu">
+        <div class="card" data-category="vegetables">
+            <img src="tomato.jpeg">
+            <h3>Tomato</h3>
+            <p class="price">₹40</p>
+            <button onclick="addToCart('Tomato',40)">Add</button>
+        </div>
+
+        <div class="card" data-category="vegetables">
+            <img src="potato.jpeg">
+            <h3>Potato</h3>
+            <p class="price">₹30</p>
+            <button onclick="addToCart('Potato',30)">Add</button>
+        </div>
+    </div>
+
+
+    <!-- DAIRY -->
+    <h2 class="section-title">🥛 Dairy</h2>
+    <div class="menu">
+        <div class="card" data-category="dairy">
+            <img src="milk.jpeg">
+            <h3>Milk</h3>
+            <p class="price">₹50</p>
+            <button onclick="addToCart('Milk',50)">Add</button>
+        </div>
+
+        <div class="card" data-category="dairy">
+            <img src="butter.jpeg">
+            <h3>Butter</h3>
+            <p class="price">₹55</p>
+            <button onclick="addToCart('Butter',55)">Add</button>
+        </div>
+    </div>
+
+</div>
+</div>
+<script>
+
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+function addToCart(item,price){
+
+let existing = cart.find(p => p.item === item);
+
+if(existing){
+existing.quantity += 1;
+}
+else{
+cart.push({
+item:item,
+price:price,
+quantity:1
+});
+}
+
+localStorage.setItem("cart",JSON.stringify(cart));
+
+alert(item + " added to cart");
+
+}
+
+function goToCart(){
+window.location.href="cart.html";
+}
+
+function filterCategory(category) {
+    let items = document.querySelectorAll(".card");
+
+    items.forEach(item => {
+        if (category === "all" || item.dataset.category === category) {
+            item.style.display = "block";
+        } else {
+            item.style.display = "none";
+        }
+    });
+}
+
+function openCategory(category){
+    window.location.href = "products.html?category=" + category;
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Rice Products</title>
+
+<style>
+body {
+    font-family: Arial;
+    background: #f5f5f5;
+}
+
+.container {
+    display: flex;
+    gap: 20px;
+    padding: 30px;
+}
+
+.card {
+    background: white;
+    padding: 15px;
+    border-radius: 10px;
+    text-align: center;
+    width: 200px;
+}
+
+button {
+    padding: 8px 12px;
+    margin: 5px;
+    cursor: pointer;
+}
+
+.qty {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+</style>
+
+</head>
+
+<body>
+
+<h2 style="text-align:center;">Rice Brands</h2>
+
+<div class="container">
+
+<!-- Item 1 -->
+<div class="card">
+<h3>Basmati Rice</h3>
+<p>₹120/kg</p>
+
+<div class="qty">
+<button onclick="decrease('b1')">-</button>
+<span id="b1">0</span>
+<button onclick="increase('b1')">+</button>
+</div>
+
+<button onclick="addToCart('Basmati Rice',120,'b1')">Add to Cart</button>
+</div>
+
+<!-- Item 2 -->
+<div class="card">
+<h3>Sona Masoori</h3>
+<p>₹80/kg</p>
+
+<div class="qty">
+<button onclick="decrease('b2')">-</button>
+<span id="b2">0</span>
+<button onclick="increase('b2')">+</button>
+</div>
+
+<button onclick="addToCart('Sona Masoori',80,'b2')">Add to Cart</button>
+</div>
+
+</div>
+
+<script>
+
+let cart = JSON.parse(localStorage.getItem("cart")) || {};
+
+function increase(id){
+    let el = document.getElementById(id);
+    el.innerText = parseInt(el.innerText) + 1;
+}
+
+function decrease(id){
+    let el = document.getElementById(id);
+    let val = parseInt(el.innerText);
+    if(val > 0) el.innerText = val - 1;
+}
+
+function addToCart(item, price, id){
+    let qty = parseInt(document.getElementById(id).innerText);
+
+    if(qty === 0){
+        alert("Select quantity first");
+        return;
+    }
+
+    if(cart[item]){
+        cart[item].quantity += qty;
+    } else {
+        cart[item] = {price: price, quantity: qty};
+    }
+
+    localStorage.setItem("cart", JSON.stringify(cart));
+
+    alert("Added to cart");
+}
+
+</script>
+
+</body>
+</html> 

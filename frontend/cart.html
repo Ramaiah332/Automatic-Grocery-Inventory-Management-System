@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Cart & Payment</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #eef2f3;
+            margin: 0;
+        }
+        header {
+            background: #2e7d32;
+            color: white;
+            padding: 15px;
+            text-align: center;
+        }
+        .container {
+            width: 80%;
+            margin: 20px auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        th, td {
+            padding: 12px;
+            border-bottom: 1px solid #ccc;
+            text-align: center;
+        }
+        th {
+            background: #e8f5e9;
+        }
+        .total {
+            text-align: right;
+            font-size: 20px;
+            font-weight: bold;
+            margin-top: 20px;
+        }
+        button {
+            background: #2e7d32;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .navbar {
+    background: #2e7d32;
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    padding: 15px;
+}
+
+    </style>
+</head>
+
+<body>
+
+<header class="navbar">
+    <h2>🧾 Your Cart</h2>
+    <button onclick="window.location.href='menu.html'">⬅ Back</button>
+</header>
+
+<div class="container">
+    <table id="cartTable">
+        <tr>
+            <th>Item</th>
+            <th>Price (₹)</th>
+            <th>Quantity</th>
+            <th>Total (₹)</th>
+        </tr>
+    </table>
+
+    <div class="total" id="grandTotal">Grand Total: ₹0</div>
+
+    <h3>Select Payment Method</h3>
+    <input type="radio" name="pay" value="Cash"> Cash<br>
+    <input type="radio" name="pay" value="Card"> Card<br>
+    <input type="radio" name="pay" value="UPI"> UPI<br>
+
+    <button onclick="placeOrder()">Pay & Place Order</button>
+</div>
+
+<script>
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+// ✅ fix corrupted data
+if (!Array.isArray(cart)) {
+    cart = [];
+}
+
+let table = document.getElementById("cartTable");
+let grandTotal = 0;
+
+// ✅ display cart
+if (cart.length === 0) {
+    let row = table.insertRow();
+    let cell = row.insertCell(0);
+    cell.colSpan = 4;
+    cell.innerText = "Your cart is empty 🛒";
+} else {
+    cart.forEach((item, index) => {
+
+        let row = table.insertRow();
+
+        row.insertCell(0).innerText = item.item;
+        row.insertCell(1).innerText = item.price;
+        row.insertCell(2).innerText = item.quantity;
+        row.insertCell(3).innerText = item.price * item.quantity;
+
+        grandTotal += item.price * item.quantity;
+    });
+}
+
+// ✅ show total
+document.getElementById("grandTotal").innerText =
+    "Grand Total: ₹" + grandTotal;
+
+
+// ✅ place order
+function placeOrder() {
+
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+    if (cart.length === 0) {
+        alert("Cart is empty ❌");
+        return;
+    }
+
+    let payment = document.querySelector('input[name="pay"]:checked');
+
+    if (!payment) {
+        alert("Select payment method ❌");
+        return;
+    }
+
+    fetch("http://localhost:3000/place-order", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+            cart: cart,
+            total: grandTotal,
+            payment: payment.value
+        })
+    })
+    .then(res => res.json())
+    .then(data => {
+        alert("Order placed successfully ✅");
+        localStorage.removeItem("cart");
+        window.location.href = "menu.html";
+    })
+    .catch(err => {
+        console.error(err);
+        alert("Server error ❌");
+    });
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Smart Grocery Store</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+/* NAVBAR */
+.navbar {
+    position: sticky;
+    top: 0;
+    background: #2e7d32;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 30px;
+    color: white;
+}
+
+.navbar h2 {
+    margin: 0;
+}
+
+.navbar a {
+    color: white;
+    text-decoration: none;
+    margin-left: 20px;
+    font-weight: bold;
+}
+
+/* HERO */
+.hero {
+    height: 90vh;
+    background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)),
+                url('grocery-bg.jpg');
+    background-size: cover;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    text-align: center;
+}
+
+.hero h1 {
+    font-size: 50px;
+}
+
+.btn {
+    background: #ffca28;
+    color: black;
+    padding: 15px 30px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.btn:hover {
+    background: #ffc107;
+}
+
+/* CATEGORY SECTION */
+.categories {
+    padding: 50px;
+    text-align: center;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 20px;
+}
+
+.card {
+    padding: 30px;
+    background: #f1f1f1;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.card:hover {
+    background: #c8e6c9;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="navbar">
+    <h2>🛒 Grocery Store</h2>
+    <div>
+        <a href="menu.html">Shop</a>
+        <a href="cart.html">🛒 Cart</a>
+    </div>
+</div>
+
+<div class="hero">
+    <div>
+        <h1>Fresh Groceries Delivered 🚀</h1>
+        <p>Best quality at best prices</p>
+        <a href="menu.html" class="btn">Start Shopping</a>
+    </div>
+</div>
+
+<div class="categories">
+    <h2>Shop by Category</h2>
+    <div class="grid">
+        <div class="card">🥦 Vegetables & Fruits</div>
+        <div class="card">🛒 Grocery</div>
+        <div class="card">🥛 Dairy</div>
+        <div class="card">🍟 Snacks</div>
+        <div class="card">❄ Frozen Foods</div>
+        <div class="card">🧼 Cleaning</div>
+        <div class="card">🧴 Personal Care</div>
+        <div class="card">🏠 Household</div>
+    </div>
+</div>
+
+</body>
+</html>
